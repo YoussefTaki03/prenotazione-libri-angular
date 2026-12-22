@@ -8,7 +8,6 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatCardModule } from '@angular/material/card';
 import { ServiceService } from '../service.service';
 import { Entity1 } from '../_models/entity1';
-import { MatGridListModule } from '@angular/material/grid-list';
 import { RouterModule } from '@angular/router';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -27,7 +26,6 @@ import { formatDate } from 'date-fns';
     MatRadioModule,
     MatCardModule,
     ReactiveFormsModule,
-    MatGridListModule,
     RouterModule,
     MatDatepickerModule
   ]

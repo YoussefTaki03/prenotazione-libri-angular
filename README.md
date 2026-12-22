@@ -45,8 +45,6 @@ export const environment = {
 };
 ```
 
-L'indirizzo del backend sta in un file solo: `src/environments/environment.ts`.
-
 ## Struttura
 
 | Cartella / file | Cosa fa |
