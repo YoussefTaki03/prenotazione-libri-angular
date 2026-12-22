@@ -1,0 +1,73 @@
+<div class="mat-elevation-z8">
+  <table mat-table class="full-width-table" matSort aria-label="Elements">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+      <td mat-cell *matCellDef="let row" #row>{{row.id}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="libro_titolo">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>TITOLO</th>
+      <td mat-cell *matCellDef="let row">{{row.libro_titolo}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="libro_codice">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>CODICE LIBRO</th>
+      <td mat-cell *matCellDef="let row">{{row.libro_codice}}</td>
+    </ng-container>
+    
+     <ng-container matColumnDef="libro_autore">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>AUTORE</th>
+      <td mat-cell *matCellDef="let row">{{row.libro_autore}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="libro_genere">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>GENERE</th>
+      <td mat-cell *matCellDef="let row">{{row.libro_genere}}</td>
+    </ng-container>
+
+     <ng-container matColumnDef="annulla_prenotazione">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>ANNULLA NOLEGGIO</th>
+      <td mat-cell *matCellDef="let row"><button mat-button [routerLink]="'/annulla-prenotazione/' + row.id" >ANNULLA NOLEGGIO</button></td>
+    </ng-container>
+
+    <ng-container matColumnDef="libro_prezzo_giornaliero">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>PREZZO GIORNALIERO</th>
+      <td mat-cell *matCellDef="let row">{{row.libro_prezzo_giornaliero}}</td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="giornata_inizio">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>INIZIO NOLEGGIO</th>
+      <td mat-cell *matCellDef="let row">{{row.giornata_inizio}}</td>
+    </ng-container>
+    
+     <ng-container matColumnDef="giornata_fine">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>FINE NOLEGGIO</th>
+      <td mat-cell *matCellDef="let row">{{row.giornata_fine}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="costo_totale">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>COSTO TOTALE</th>
+      <td mat-cell *matCellDef="let row">{{row.costo_totale}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="codice_alfanumerico">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>CODICE NOLEGGIO</th>
+      <td mat-cell *matCellDef="let row">{{row.codice_alfanumerico}}</td>
+    </ng-container>
+
+    
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator #paginator
+      [length]="dataSource.data.length"
+      [pageIndex]="0"
+      [pageSize]="10"
+      [pageSizeOptions]="[5, 10, 20]"
+      aria-label="Select page">
+  </mat-paginator>
+</div>

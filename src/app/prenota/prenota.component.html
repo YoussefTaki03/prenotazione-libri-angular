@@ -1,0 +1,89 @@
+<form [formGroup]="addressForm" novalidate (ngSubmit)="onSubmit()">
+  <mat-card class="shipping-card">
+    <mat-card-header>
+      <mat-card-title>NOLEGGIO LIBRO</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>TITOLO</mat-label>
+            
+              <input matInput placeholder="" value ={{entity1Item?.titolo}} [readonly]="entity1Item?.titolo != null" >
+              
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>GENERE</mat-label>
+            <input  matInput placeholder="" value ={{entity1Item?.genere}} [readonly]="entity1Item?.genere != null">
+          </mat-form-field>
+        </div>
+       
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>AUTORE</mat-label>
+            
+              <input matInput placeholder="" value ={{entity1Item?.autore}} [readonly]="entity1Item?.autore != null" >
+              
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>PREZZO GIORNALIERO</mat-label>
+            <input  matInput placeholder="" value ={{entity1Item?.prezzo_giornaliero}} [readonly]="entity1Item?.prezzo_giornaliero != null">
+          </mat-form-field>
+        </div>
+       
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>CODICE LIBRO</mat-label>
+            <input  matInput placeholder="INDIRIZZO STUDIO" value ={{entity1Item?.codice}} [readonly]="entity1Item?.codice != null">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field>
+            <mat-label>INIZIO NOLEGGIO</mat-label>
+            <input matInput [matDatepicker]="picker1"  placeholder="Data" formControlName = "inizio_noleggio">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+            @if (addressForm.controls['inizio_noleggio'].hasError('required')) {
+              <mat-error>DATA INIZIO <strong>è richiesta</strong></mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field>
+            <mat-label>FINE NOLEGGIO</mat-label>
+            <input matInput [matDatepicker]="picker" placeholder="Data" formControlName = "fine_noleggio">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (addressForm.controls['fine_noleggio'].hasError('required')) {
+              <mat-error>DATA FINE <strong>è richiesta</strong></mat-error>
+            }
+          </mat-form-field>
+        </div>
+        
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <!-- Se i dati che vengono estratti tramite id dal database non sono tutti quanti completi dell'entity1
+       allora viene disabilitato il pulsante di submit. Nella disabilitazione del pulsante non viene considerato il campo fotoUrl in quanto è solo per la parte grafica e non è parte relativa ai dati -->
+      <button mat-raised-button color="primary" type="submit"
+      [disabled]="!entity1Item?.titolo || !entity1Item?.codice || !entity1Item?.autore ||
+      !entity1Item?.genere || !entity1Item?.prezzo_giornaliero || !entity1Item?.disponibilita">Submit</button>
+    </mat-card-actions>
+  </mat-card>
+</form>

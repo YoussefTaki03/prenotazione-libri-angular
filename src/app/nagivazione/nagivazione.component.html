@@ -1,0 +1,31 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      [opened]="(isHandset$ | async) === false">
+    <mat-toolbar>Menu</mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item href="#" routerLink="prenotazione">NOLEGGIO LIBRO</a>
+      <a mat-list-item href="#" routerLink="lista-prenotazioni">LISTA NOLEGGI</a>
+      <!-- Ho messo come id 1 perchè non ho implementato il multiutente e di conseguenza essendo solo un utente
+       considero sempre di default il primo utente della tabella -->
+      <a mat-list-item href="#" routerLink="info-utente/1">INFORMAZIONI UTENTE</a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      @if (isHandset$ | async) {
+        <button
+          type="button"
+          aria-label="Toggle sidenav"
+          mat-icon-button
+          (click)="drawer.toggle()">
+          <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        </button>
+      }
+      <span>ESAME FINALE</span>
+    </mat-toolbar>
+    <!-- Zona in cui il contenuto di navigazione viene stampato -->
+     <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

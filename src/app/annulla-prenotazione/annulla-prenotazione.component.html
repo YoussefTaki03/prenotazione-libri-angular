@@ -1,0 +1,112 @@
+<form [formGroup]="addressForm" novalidate (ngSubmit)="onSubmit()">
+  <mat-card class="shipping-card">
+    <mat-card-header>
+      <mat-card-title>ANNULLAMENTO NOLEGGIO</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>TITOLO</mat-label>
+            
+              <input matInput placeholder="" value ={{Entity2Item?.libro_titolo}} [readonly]="Entity2Item?.libro_titolo != null" >
+
+          </mat-form-field>
+        </div>
+        
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>CODICE LIBRO</mat-label>
+            
+              <input matInput placeholder="" value ={{Entity2Item?.libro_codice}} [readonly]="Entity2Item?.libro_codice != null" >
+
+          </mat-form-field>
+        </div>
+       
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>AUTORE</mat-label>
+            
+              <input matInput placeholder="" value ={{Entity2Item?.libro_autore}} [readonly]="Entity2Item?.libro_autore != null" >
+
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>GENERE</mat-label>
+            
+              <input matInput placeholder="" value ={{Entity2Item?.libro_genere}} [readonly]="Entity2Item?.libro_genere != null" >
+
+          </mat-form-field>
+        </div>
+       
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>PREZZO GIORNALIERO</mat-label>
+            
+              <input matInput placeholder="" value ={{Entity2Item?.libro_prezzo_giornaliero}} [readonly]="Entity2Item?.libro_prezzo_giornaliero != null" >
+
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>COSTO TOTALE</mat-label>
+            
+              <input matInput placeholder="" value ={{Entity2Item?.costo_totale}} [readonly]="Entity2Item?.costo_totale != null" >
+
+          </mat-form-field>
+        </div>
+       
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field>
+            <mat-label>DATA INIZIO</mat-label>
+            <input value ={{Entity2Item?.giornata_inizio}} [readonly]="Entity2Item?.giornata_inizio != null"  matInput [matDatepicker]="picker"  placeholder="INIZIO NOLEGGIO">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle [disabled]="Entity2Item?.giornata_inizio != null" matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            
+          </mat-form-field>
+        </div>
+
+        <div class="col">
+          <mat-form-field>
+            <mat-label>DATA FINE</mat-label>
+            <input value ={{Entity2Item?.giornata_fine}} [readonly]="Entity2Item?.giornata_fine != null"  matInput [matDatepicker]="picker"  placeholder="FINE NOLEGGIO">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle [disabled]="Entity2Item?.giornata_fine != null" matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            
+          </mat-form-field>
+        </div>
+      </div>
+      
+        <div class="row">
+          <div class="col">
+            <mat-form-field class="full-width">
+              <mat-label>CODICE ALFANUMERICO</mat-label>
+              
+                <input matInput placeholder="" value ={{Entity2Item?.codice_alfanumerico}} [readonly]="Entity2Item?.codice_alfanumerico != null" >
+  
+            </mat-form-field>
+          </div>
+          </div>
+        
+      
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button [disabled]="!Entity2Item?.libro_titolo || !Entity2Item?.libro_codice || !Entity2Item?.libro_autore ||
+      !Entity2Item?.libro_genere || !Entity2Item?.libro_prezzo_giornaliero || !Entity2Item?.giornata_inizio || !Entity2Item?.giornata_fine
+      || !Entity2Item?.costo_totale || !Entity2Item?.codice_alfanumerico" color="primary" type="submit">Submit</button>
+    </mat-card-actions>
+  </mat-card>
+</form>

@@ -1,0 +1,61 @@
+<form [formGroup]="addressForm" novalidate (ngSubmit)="onSubmit()">
+  <mat-card class="shipping-card">
+    <mat-card-header>
+      <mat-card-title>INFORMAZIONE UTENTE</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>NOME UTENTE</mat-label>
+            
+              <input matInput placeholder="" value ={{entity3Item?.nome}} formControlName = "nome">
+               @if (addressForm.controls['nome'].hasError('required')) {
+              <mat-error>NOME<strong>è richiesto</strong></mat-error>
+            } 
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>COGNOME UTENTE</mat-label>
+            
+              <input matInput placeholder="" value ={{entity3Item?.cognome}} formControlName = "cognome" >
+              @if (addressForm.controls['cognome'].hasError('required')) {
+                <mat-error>COGNOME <strong>è richiesto</strong></mat-error>
+              } 
+          </mat-form-field>
+        </div>
+       
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>CARTA IDENTITA</mat-label>
+            
+              <input matInput placeholder="" value ={{entity3Item?.carta_identita}} formControlName = "carta_identita" >
+              @if (addressForm.controls['carta_identita'].hasError('required')) {
+                <mat-error>CARTA IDENTITA<strong>è richiesta</strong></mat-error>
+              } 
+          </mat-form-field>
+        </div>
+        <div class="col">
+          <mat-form-field class="full-width">
+            <mat-label>EMAIL UTENTE</mat-label>
+            
+              <input matInput placeholder="" value ={{entity3Item?.email}}  formControlName = "email">
+              @if (addressForm.controls['email'].hasError('required')) {
+                <mat-error>EMAIL<strong>è richiesta</strong></mat-error>
+              } 
+          </mat-form-field>
+        </div>
+       
+      </div>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button [disabled]="!entity3Item?.nome || !entity3Item?.cognome || !entity3Item?.carta_identita ||
+      !entity3Item?.email" color="primary" type="submit">MODIFICA DATI</button>
+    </mat-card-actions>
+  </mat-card>
+</form>
